@@ -62,3 +62,17 @@ def test_format_amount():
     assert shopping_plan.format_amount("1.50") == "1.5"
     assert shopping_plan.format_amount(0) == "1"
     assert shopping_plan.format_amount("abc") == "1"
+
+
+def test_stock_amount_is_rounded_up_to_purchase_units():
+    products = [{"id": 49, "name": "Oliven", "qu_id_purchase": 1, "qu_id_stock": 2}]
+    units = [{"id": 1, "name": "Stück"}, {"id": 2, "name": "g"}]
+    conv = [{"product_id": 49, "from_qu_id": 1, "to_qu_id": 2, "factor": 370}]
+    items = [{"id": 1, "product_id": 49, "amount": 170, "qu_id": 1}]
+    plan = shopping_plan.plan_transfer(items, products, units, [], conv)
+    assert plan.transfers[0].description == "1 Stück für Grocy"
+    items[0]["amount"] = 740
+    plan = shopping_plan.plan_transfer(items, products, units, [], conv)
+    assert plan.transfers[0].description == "2 Stück für Grocy"
+    plan = shopping_plan.plan_transfer(items, products, units, [])
+    assert plan.transfers[0].description == "740 g für Grocy"

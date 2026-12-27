@@ -88,10 +88,11 @@ async def _async_run_sync(hass: HomeAssistant, runtime_data: dict) -> dict:
     session = async_get_clientsession(hass)
 
     try:
-        shopping_items, products, quantity_units = await asyncio.gather(
+        shopping_items, products, quantity_units, conversions = await asyncio.gather(
             _grocy_get(session, f"{grocy_url}/api/objects/shopping_list", headers),
             _grocy_get(session, f"{grocy_url}/api/objects/products", headers),
             _grocy_get(session, f"{grocy_url}/api/objects/quantity_units", headers),
+            _grocy_get(session, f"{grocy_url}/api/objects/quantity_unit_conversions", headers),
         )
     except (aiohttp.ClientError, TimeoutError, RuntimeError) as err:
         result["status"] = "error"
@@ -109,7 +110,7 @@ async def _async_run_sync(hass: HomeAssistant, runtime_data: dict) -> dict:
         for item in await _fetch_todo_items(hass, todo_entity)
         if isinstance(item, dict)
     ]
-    plan = plan_transfer(shopping_items, products, quantity_units, existing)
+    plan = plan_transfer(shopping_items, products, quantity_units, existing, conversions)
     result["errors"].extend(plan.unresolved)
 
     for transfer in plan.transfers:

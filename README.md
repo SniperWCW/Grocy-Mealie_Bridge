@@ -24,6 +24,8 @@ Diese maßgeschneiderte Home Assistant Integration schließt die Lücke zwischen
 
 ## ✨ Neu 
 
+- **Ab Version 0.5.11**
+  - Einkaufslisten-Sync rechnet Grocy-Mengen über die Produkt-Umrechnungen in die Einkaufseinheit um (aufgerundet auf ganze Stück); ohne Umrechnung wird die Lagereinheit angezeigt
 - **Ab Version 0.5.8**
   - Kalorien-Reichweite nennt die Artikel ohne Kalorien in Grocy beim Namen (bis zu 8)
 - **Ab Version 0.5.7**
